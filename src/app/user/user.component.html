@@ -1,14 +1,17 @@
 <div class="user-list">
-  <button
-    *ngFor="let user of users"
-    type="button"
-    class="user-button"
-  >
-    <img
-      [src]="'assets/users/' + user.avatar"
-      [alt]="user.name"
-      class="user-avatar"
+@for (user of users; track user.id) {
+  <button type="button" class="user-button">
+    <img 
+      [src]="'assets/users/' + user.avatar" 
+      [alt]="user.name" 
+      class="user-avatar" 
+      loading="lazy"
     />
     <span>{{ user.name }}</span>
   </button>
+} @empty {
+  <p>No users found.</p>
+}
+
+  
 </div>
